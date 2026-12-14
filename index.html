@@ -8218,7 +8218,7 @@ if(globalThis.RLSquadDecisions&&globalThis.RLMoneyball){
       const key=RLSquadDecisions.scopeKey(save.myClub,save.myLeague,label),stateKey=JSON.stringify([save.id,key]);
       if(!sdStates.has(stateKey))sdStates.set(stateKey,{filter:'All',busy:false});
       RLSquadDecisions.render({root,save,season:label,own,world:season.players,rows:project(own),model,minMinutes:min,esc,project,
-        importId:curImp()?label+'|'+curImp():null,state:sdStates.get(stateKey),readOnly:PV.on||Store.kind==='none',
+        moneyInfo:RLMoneyball.moneyInfo,importId:curImp()?label+'|'+curImp():null,state:sdStates.get(stateKey),readOnly:PV.on||Store.kind==='none',
         notify:toast,refresh:()=>{if(S.save===save&&S.season===season&&S.tab==='squad')renderSquadStats();},
         write:async next=>{
           if(S.save!==save||S.season!==season||PV.on||Store.kind==='none'||RLSquadDecisions.scopeKey(save.myClub,save.myLeague,label)!==key)throw Error('Save or club changed; reopen Squad.');
