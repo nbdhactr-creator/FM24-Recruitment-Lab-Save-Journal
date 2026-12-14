@@ -1725,7 +1725,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
   <div class="tpill" id="adjpill" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false"><i class="dot"></i><span class="ptxt" id="adjtxt">Raw numbers</span>
     <div class="adjpop" id="adjpop" hidden>
       <label class="check"><input type="checkbox" id="adj"><span>Adjust per-90 output for league strength</span></label>
-      <p id="adjhelp">Uses the Recruitment Lab tier framework, relative to your selected home league. Every eligible per-90 volume statistic is adjusted before percentiles and role scores. Unclassified competitions are excluded from adjusted per-90 rankings and flagged in League Intelligence; they are never silently assigned an equal-strength multiplier. Percentages and efficiency rates are not scaled.</p>
+      <p id="adjhelp">Uses the Recruitment Lab tier framework, relative to your selected home league. Eligible positive-direction per-90 volume statistics are adjusted before percentiles and role scores. Negative-direction and signed difference metrics remain raw. Unclassified competitions are excluded from adjusted per-90 rankings and flagged in League Intelligence; they are never silently assigned an equal-strength multiplier. Percentages and efficiency rates are not scaled.</p>
     </div>
   </div>
   <button class="app-refresh" type="button" id="app-refresh" aria-label="Refresh Recruitment Lab" title="Check for updates and refresh"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 1 0 16.5 11M16.2 8V3.8M16.2 8H12"/></svg><span class="refresh-label">Refresh</span></button>
@@ -2638,6 +2638,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
 <script id="stats-data" type="application/json">{"xGP/90":["gk",1,false,null],"Save %":["gk",1,true,["_saves_faced",30]],"Catch rate":["gk",1,true,["_saves",20]],"CS/Start":["gk",1,true,["Starts",8]],"Shots faced/90":["ctx",1,true,null],"Pen save %":["gk",1,true,["Pens Faced",3]],"Con/90":["gk",-1,false,null],"npxG/90":["shoot",1,true,null],"Non-pen G/90":["shoot",1,true,null],"npG-npxG/90":["shoot",1,true,["_npshots",15]],"npxG/Shot":["shoot",1,true,["_npshots",12]],"G/SoT":["shoot",1,true,["ShT",8]],"Long-shot share":["shoot",1,true,["Shots",15]],"xG/90":["shoot",1,false,null],"Gls/90":["shoot",1,false,null],"Shot/90":["shoot",1,false,null],"ShT/90":["shoot",1,false,null],"Shot %":["shoot",1,false,["Shots",10]],"Conv %":["shoot",1,false,["Shots",15]],"Shots Outside Box/90":["shoot",1,false,null],"Off/90":["shoot",-1,true,null],"Pen conv":["shoot",1,true,["Pens",3]],"xA/90":["create",1,false,null],"OP-KP/90":["create",1,false,null],"K Ps/90":["create",1,false,null],"Ch C/90":["create",1,false,null],"Asts/90":["create",1,false,null],"CCC/90":["create",1,true,null],"npxG+xA/90":["create",1,true,null],"G+A np/90":["create",1,true,null],"A-xA/90":["create",1,true,["K Pas",15]],"xA/KP":["create",1,true,["K Pas",10]],"OP-KP share":["create",1,true,["K Pas",10]],"OP-Crs C/90":["create",1,false,null],"OP-Crs A/90":["create",1,false,null],"OP-Cr %":["create",1,false,["OP-Crs A",20]],"Cr C/90":["create",1,false,null],"Cr C/A":["create",1,false,["Cr A",20]],"Pr passes/90":["prog",1,false,null],"Drb/90":["prog",1,false,null],"Prog/90":["prog",1,true,null],"Verticality":["prog",1,true,["Pas A",200]],"FA/90":["prog",1,true,null],"Pas %":["retain",1,false,["Pas A",200]],"Ps A/90":["retain",1,false,null],"Ps C/90":["retain",1,false,null],"Poss Lost/90":["retain",-1,false,null],"Loss rate":["retain",-1,true,["Pas A",200]],"Passes per loss":["retain",1,true,["Pas A",200]],"Tck W/90":["def",1,true,null],"Tck/90":["def",1,false,null],"Tck R":["def",1,false,["Tck A",15]],"TklW+Int/90":["def",1,true,null],"Poss Won/90":["def",1,false,null],"K Tck/90":["def",1,false,null],"K Tck share":["def",1,true,["Tck W",15]],"Fls/Tck":["def",-1,true,["Tck A",15]],"Errors/90":["def",-1,true,null],"Cards/90":["def",-1,true,null],"Fls/90":["def",-1,true,null],"Int/90":["read",1,false,null],"Blk/90":["read",1,false,null],"Clr/90":["read",1,false,null],"Shts Blckd/90":["read",1,false,null],"Def actions/90":["read",1,true,null],"Box def/90":["read",1,true,null],"Hdr %":["aer",1,false,["Hdrs A",20]],"Hdrs W/90":["aer",1,false,null],"Aer A/90":["aer",1,false,null],"K Hdrs/90":["aer",1,false,null],"K Hdr share":["aer",1,true,["Hdrs",15]],"Hdrs L/90":["aer",-1,false,null],"Pres A/90":["press",1,false,null],"Pres C/90":["press",1,false,null],"Press success":["press",1,true,["Pres A",60]],"Sprints/90":["phys",1,false,null],"Dist/90 km":["phys",1,true,null],"Sprints/km":["phys",1,true,null],"Pres/km":["press",1,true,null],"Start rate":["ctx",1,true,["Apps",8]],"Mins/App":["ctx",1,true,["Apps",8]],"PoM/Start":["ctx",1,true,["Starts",8]],"Av Rat":["ctx",1,false,null]}</script>
 <script id="tpl-data" type="application/json">{"gk":{"label":"goalkeepers","strata":["GK"],"stats":[["xGP/90","Shot stopping"],["Save %","Shot stopping"],["Catch rate","Shot stopping"],["Con/90","Shot stopping"],["Pas %","Distribution"],["Ps A/90","Distribution"],["Pr passes/90","Distribution"],["Int/90","Sweeping"],["Poss Won/90","Sweeping"]]},"cb":{"label":"centre-backs","strata":["DC"],"stats":[["Pr passes/90","Possession"],["Ps A/90","Possession"],["Pas %","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["K Tck/90","Defending"],["Int/90","Defending"],["Box def/90","Defending"],["Poss Won/90","Defending"],["Errors/90","Defending"],["Hdrs W/90","Aerial"],["Hdr %","Aerial"],["Sprints/90","Physical"]]},"fb":{"label":"full-backs and wing-backs","strata":["DLR","WB"],"stats":[["xA/90","Attacking"],["OP-KP/90","Attacking"],["OP-Crs C/90","Attacking"],["OP-Cr %","Attacking"],["Drb/90","Attacking"],["Pr passes/90","Possession"],["Ps A/90","Possession"],["Pas %","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["Int/90","Defending"],["Poss Won/90","Defending"],["Hdr %","Defending"],["Sprints/90","Physical"]]},"mid":{"label":"midfielders","strata":["DM","MC"],"stats":[["npxG/90","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["Ps A/90","Possession"],["Pas %","Possession"],["Pr passes/90","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["Int/90","Defending"],["Poss Won/90","Defending"],["Press success","Defending"],["Hdr %","Defending"],["Dist/90 km","Physical"]]},"att":{"label":"wide players and number 10s","strata":["MLR","AMC","AMLR"],"stats":[["Non-pen G/90","Attacking"],["npxG/90","Attacking"],["npxG/Shot","Attacking"],["ShT/90","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["OP-Crs C/90","Attacking"],["Drb/90","Possession"],["Pr passes/90","Possession"],["Pas %","Possession"],["Loss rate","Possession"],["Pres C/90","Defending"],["Poss Won/90","Defending"],["Tck W/90","Defending"],["Sprints/90","Physical"]]},"st":{"label":"strikers","strata":["ST"],"stats":[["Non-pen G/90","Attacking"],["npxG/90","Attacking"],["npxG/Shot","Attacking"],["npG-npxG/90","Attacking"],["Shot/90","Attacking"],["Conv %","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["Ps A/90","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Hdrs W/90","Aerial"],["Hdr %","Aerial"],["Pres C/90","Defending"],["Sprints/90","Physical"]]}}</script>
 <script id="strata-data" type="application/json">{"GK":{"label":"Goalkeeper","slots":["GK"],"tpl":"gk"},"DC":{"label":"Centre-back","slots":["D-C"],"tpl":"cb"},"DLR":{"label":"Full-back (D L/R)","slots":["D-L","D-R"],"tpl":"fb"},"WB":{"label":"Wing-back (WB L/R)","slots":["WB-L","WB-R"],"tpl":"fb"},"DM":{"label":"Defensive midfield","slots":["DM"],"tpl":"mid"},"MC":{"label":"Central midfield","slots":["M-C"],"tpl":"mid"},"MLR":{"label":"Wide midfield (M L/R)","slots":["M-L","M-R"],"tpl":"att"},"AMC":{"label":"Attacking midfield (AM C)","slots":["AM-C"],"tpl":"att"},"AMLR":{"label":"Wide attack (AM L/R)","slots":["AM-L","AM-R"],"tpl":"att"},"ST":{"label":"Striker","slots":["ST-C"],"tpl":"st"}}</script>
+<script src="moneyball-focus.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2669,7 +2670,7 @@ function confHi(pr){ return Math.round(2000 * (pr || curProg())); } function con
 function suggestProgress(obj){ const iM = obj.cols.indexOf('Mins'); if (iM < 0) return {v:1, top:null};
   const m = obj.rows.map(r => +r[iM] || 0).sort((a, b) => b - a).slice(0, 50); const top = m[Math.min(25, m.length - 1)] || 0, r = top / 4400;
   return {v: r >= 0.85 ? 1 : r >= 0.6 ? 0.75 : r >= 0.35 ? 0.5 : 0.25, top}; }
-const ADJUSTABLE = new Set(Object.keys(SMETA).filter(k => /\/90\b/.test(k)));
+const ADJUSTABLE = new Set(Object.keys(SMETA).filter(k => /\/90\b/.test(k) && SMETA[k][1]>0 && !['npG-npxG/90','A-xA/90'].includes(k)));
 const CATNAME = {gk:'Goalkeeping', shoot:'Attacking', create:'Attacking', prog:'Possession', retain:'Possession', def:'Defending', read:'Defending', aer:'Aerial', press:'Pressing', phys:'Physical', ctx:'Context'};
 const BANDS = {2:'Higher reputation', 1:'Slightly higher rep.', 0:'Same reputation', '-1':'Slightly lower rep.', '-2':'Lower reputation'};
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
@@ -2906,6 +2907,7 @@ function leagueGaps(obj){
   return out;
 }
 function processSeason(obj, label, opts){
+  if(globalThis.RLMoneyball) obj=RLMoneyball.normalizeExport(obj);
   const C = obj.cols, idx = Object.fromEntries(C.map((c,i) => [c,i]));
   const T = new Set(obj.text || []);
   const gaps = opts && opts.checkLeagues ? leagueGaps(obj) : {}, gapSet = Object.fromEntries(Object.entries(gaps).map(([d, a]) => [d, new Set(a)]));
@@ -2975,6 +2977,7 @@ function processSeason(obj, label, opts){
     s['Press success'] = s['Pres A'] ? z('Pres C') / s['Pres A'] : null;
     s['Dist/90 km'] = p90(s['Distance']); s['Sprints/km'] = s['Dist/90 km'] ? z('Sprints/90') / s['Dist/90 km'] : null; s['Pres/km'] = s['Dist/90 km'] ? z('Pres A/90') / s['Dist/90 km'] : null;
     s['Start rate'] = s['Apps'] ? z('Starts') / s['Apps'] : null; s['Mins/App'] = s['Apps'] ? mins / s['Apps'] : null; s['PoM/Start'] = s['Starts'] ? z('PoM') / s['Starts'] : null;
+    if(globalThis.RLMoneyball) RLMoneyball.strictDerived(s,mins,PEN_XG);
     if (gp) Object.entries(DERIV_DEPS).forEach(([k, deps]) => { if (deps.some(d => gp.has(d))) s[k] = null; });
     const div = g('Division') || '';
     return {i, key:identityKey, identityType, uid:uid || null, name:g('Name'), pos:g('Position'), club:g('Club'), div, nat:g('Nat'), nat2:g('2nd Nat'),
@@ -5730,6 +5733,7 @@ const RATIO = {'Pas %':['Ps C','Pas A',100], 'Hdr %':['Hdrs','Hdrs A',100], 'Tck
 const PKEEP = new Set(['Age']), PNULL = new Set(['Sv %','xSv %','Dist/90']);
 /* The form of one block: this checkpoint minus the one before it */
 function periodObj(cur, prev){
+  if(globalThis.RLMoneyball){cur=RLMoneyball.normalizeExport(cur);if(prev)prev=RLMoneyball.normalizeExport(prev);}
   if (!prev) return cur;
   const C = cur.cols, T = new Set(cur.text || []), ck = rowKeys(C,cur.rows,'cur:'+(cur.importedAt||'snapshot')), pk = rowKeys(prev.cols,prev.rows,'prev:'+(prev.importedAt||'snapshot'));
   const pm = new Map(prev.rows.map((r,i) => [pk[i], r])), pi = Object.fromEntries(prev.cols.map((c, i) => [c, i])), ci = Object.fromEntries(C.map((c, i) => [c, i]));
@@ -5750,7 +5754,7 @@ function periodObj(cur, prev){
     C.forEach((c, j) => { if (out[j] !== undefined) return; const [a, b, k] = RATIO[c]; const A = ci[a] != null ? num(out[ci[a]]) : null, B = ci[b] != null ? num(out[ci[b]]) : null; out[j] = (A != null && B > 0) ? A / B * k : null; });
     return out;
   });
-  return {v:1, cols:C, text:cur.text, rows};
+  return {v:1, cols:C, text:cur.text, rows, _rlCanonical:!!cur._rlCanonical};
 }
 function procSquad(obj, label){ const res = processSeason(obj, label); const keys=rowKeys(obj.cols,obj.rows,'season:'+(obj.importedAt||label||'snapshot')); res.players.forEach(p => { p.key=keys[p.i]; }); res.byKey = new Map(res.players.map(p => [p.key, p])); return res; }
 function procCached(k, fn){ if (!CK.proc.has(k)) CK.proc.set(k, fn()); return CK.proc.get(k); }
@@ -8141,6 +8145,24 @@ async function start(){
   try { await openSave(meta.active && S.saves.find(s => s.id === meta.active) ? meta.active : S.saves[0].id, meta.season); }
   catch(e){ console.error(e); $('loading').hidden = true; libMsg('read', e && (e.code || e.message)); fillSaveSelect(); setTab(FREE_TABS.has(S.tab) ? S.tab : 'guide'); }
 }
+/* Moneyball focus: reversible Home pilot; original detailed dashboard remains available. */
+if(globalThis.RLMoneyball){
+  const detailedHome=renderHome;
+  renderHome=function(){
+    if(!S.season||!S.save||!S.save.myClub||S.tab!=='home')return detailedHome();
+    try{
+      const tac=curTac();
+      RLMoneyball.renderHome({
+        root:$('home-root'),save:S.save,season:S.season,tactic:tac,esc,meta:SMETA,
+        familyOf:roleFamilyOf,inStrata,hungarian,poolMinutes:POOL_MIN,reliableMinutes:confMid(),
+        slots:(FORMATIONS[tac.formation]||[]).map(code=>({code,label:SLOT_LABEL[code],role:roleById[tac.roles[code]],need:SLOT[code].need})),
+        isMine,pins:xiPins(tac),statLabel:sLabel,legacy:()=>detailedHome(),refresh:()=>renderHome(),
+        openPlayer:key=>openScout(key),addShortlist:async p=>{const n=await slAdd([p]);slToggleMsg(n,1);navCounts();},notify:toast
+      });
+    }catch(err){console.error('Focused recruitment failed; opening detailed dashboard',err);detailedHome();const root=$('home-root');if(root){const note=document.createElement('p');note.className='hint';note.textContent='Focused recruitment could not load. The detailed dashboard is available.';root.prepend(note);}}
+  };
+}
+
 (async function init(){
   try { S.cmp = JSON.parse(localStorage.getItem('rlabp-cmp') || '[]'); } catch(e){}
   try { const tb = localStorage.getItem('rlabp-tab'); if (tb && ALL_TABS.has(tb)) S.tab = tb; } catch(e){}
