@@ -38,7 +38,7 @@ function matchSummary(matches){const n=matches.length,w=matches.filter(m=>m.goal
 function playerLog(d,p){const k=uid(p),a=d.matches.flatMap(m=>m.players.filter(z=>z.uid===k)),mins=a.reduce((s,x)=>s+x.minutes,0),rated=a.filter(x=>finite(x.rating)&&x.minutes>0),ratedMinutes=rated.reduce((s,x)=>s+x.minutes,0);const totals={};for(const metric of ["goals","assists",...extraMetrics]){const known=a.filter(x=>finite(x[metric]));if(known.length)totals[metric]={value:known.reduce((s,x)=>s+x[metric],0),minutes:known.reduce((s,x)=>s+x.minutes,0),entries:known.length};}return {n:a.length,mins,rating:ratedMinutes?rated.reduce((s,x)=>s+x.rating*x.minutes,0)/ratedMinutes:null,roles:[...new Set(a.map(x=>x.role).filter(Boolean))],totals};}
 function baselineSnapshot(own,importId,day){if(!importId||!date(day))throw Error("Baseline needs a dated import.");return {importId,date:day,players:Object.fromEntries(own.filter(p=>uid(p)&&finite(p.mins)).map(p=>[uid(p),{mins:p.mins,goals:finite(p.s?.Gls)?p.s.Gls:null,assists:finite(p.s?.Ast)?p.s.Ast:null}]))};}
 function period(d,p,importId){const b=d.baseline;if(!b||!b.importId||!importId||b.importId===importId||!uid(p))return null;const old=b.players[uid(p)];if(!old||!finite(p.mins)||p.mins<old.mins)return null;const diff=(a,v)=>finite(a)&&finite(v)&&v>=a?v-a:null;return {mins:p.mins-old.mins,goals:diff(old.goals,p.s?.Gls),assists:diff(old.assists,p.s?.Ast)};}
-function recommend({p,record,rows,model,minMinutes,log,delta}){
+function recommend({p,record,rows,model,minMinutes,log,delta,moneyInfo}){
  const relevant=rows.filter(s=>p.slots&&s.need.some(x=>p.slots.has(x))),starter=rows.find(s=>s.player?.key===p.key),reserve=rows.find(s=>s.allocated?.key===p.key);
  const options=relevant.map(s=>({slot:s,e:model.score(p,s.role)})).filter(o=>finite(o.e?.score)).sort((a,b)=>b.e.score-a.e.score);
  const preferred=starter?{slot:starter,e:starter.ev}:options[0],good=preferred&&finite(preferred.e?.score)&&preferred.e.coverage>=.8&&p.mins>=minMinutes;
@@ -50,7 +50,7 @@ function recommend({p,record,rows,model,minMinutes,log,delta}){
  if(record.availability==="Injured"||record.availability==="Unavailable")return reason("Assess","Unavailable; avoid judging fitness as ability.");
  if(record.movement==="Confirmed departure")return reason("Assess","Confirmed departure; plan cover.");
  if(record.movement==="Confirmed arrival"||record.movement==="Confirmed permanent stay")return reason("Keep","Permanent arrival/stay confirmed.");
- if(record.ownership==="Loan"&&finite(record.loanFee)){const value=record.loanFee>=0&&typeof globalThis.RLMoneyball?.moneyInfo==="function"?globalThis.RLMoneyball.moneyInfo(p.tv):null;if((starter||reserve)&&good&&value&&record.loanFee<=value.min)return reason("Sign permanently","Useful and reliably evidenced loan player; option no higher than exported low valuation. Check actual fee, wages, contract and medical before agreeing.");return reason("Assess","Loan purchase option recorded. Assess contribution, value, wages and depth before committing.");}
+ if(record.ownership==="Loan"&&finite(record.loanFee)){const value=record.loanFee>=0&&typeof moneyInfo==="function"?moneyInfo(p.tv):null;if((starter||reserve)&&good&&value&&record.loanFee<=value.min)return reason("Sign permanently","Useful and reliably evidenced loan player; option no higher than exported low valuation. Check actual fee, wages, contract and medical before agreeing.");return reason("Assess","Loan purchase option recorded. Assess contribution, value, wages and depth before committing.");}
  if(finite(p.expY)&&p.expY>=0&&p.expY<=1&&(starter||reserve)&&record.ownership!=="Loan")return reason("Renew","Contract review for useful starter or reserve; confirm expiry and terms in FM.");
  if(starter&&good&&finite(starter.benchmark)&&starter.ev.lower>=starter.benchmark&&finite(p.age)&&p.age<=27)return reason("Core","Reliable starter evidence at or above league-role median; confirm suitability under you.");
  if(starter||reserve)return reason(good?"Keep":"Assess",good?"Useful starter or independently allocated cover.":"Tactical depth exists; gather reliable role evidence.");
@@ -60,7 +60,7 @@ function recommend({p,record,rows,model,minMinutes,log,delta}){
 }
 function render(h){
  const {root,save,season,own,world,rows,model,minMinutes,esc}=h,d=scope(save,season),fmt=v=>finite(v)?String(Math.round(v)):"—",f2=v=>finite(v)?v.toFixed(2):"—",opts=(a,v)=>a.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join("");
- const summary=matchSummary(d.matches),plan=projection(d,own,world),future=own.length?h.project(plan.players):[],records=own.map(p=>{const r=getRecord(d,p),log=playerLog(d,p),delta=period(d,p,h.importId);return {p,r,log,delta,auto:recommend({p,record:r,rows,model,minMinutes,log,delta})};});
+ const summary=matchSummary(d.matches),plan=projection(d,own,world),future=own.length?h.project(plan.players):[],records=own.map(p=>{const r=getRecord(d,p),log=playerLog(d,p),delta=period(d,p,h.importId);return {p,r,log,delta,auto:recommend({p,record:r,rows,model,minMinutes,log,delta,moneyInfo:h.moneyInfo})};});
  const state=h.state,filter=state.filter||"All",readOnly=h.readOnly;
  const label=o=>o.r.decision||o.auto.status,filtered=records.filter(o=>filter==="All"||label(o)===filter);
  const named=(p)=>esc(p?.name||"None");
