@@ -1661,6 +1661,13 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
 @media(max-width:700px){.dev-player-head{align-items:flex-start}.dev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dev-result{align-items:flex-start}.dev-result-meta{font-size:10px}}
 </style>
 <div class="app">
+<style>
+.focus-advanced-nav{margin:6px 0;border-top:1px solid var(--line)}
+.focus-advanced-nav summary{cursor:pointer;padding:10px 8px;color:var(--muted);font:600 11px/1.3 var(--ui)}
+.focus-advanced-nav .ni{min-height:36px;padding-left:12px;font-size:12px}
+.side.mini .focus-advanced-nav summary{font-size:10px;white-space:normal;text-align:center}
+.focus-advanced-nav[open] summary{color:var(--ink)}
+</style>
 <aside class="side" id="side" aria-label="Sections">
   <button class="logo" type="button" data-tab="home" aria-label="Recruitment Lab, go to Home">
     <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
@@ -1682,35 +1689,34 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
     <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
     <label class="sr" for="savesel">Save</label><select id="savesel"></select>
   </div>
-  <button class="ni" type="button" data-tab="home" title="Home"><svg viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Home</span></button>
-  <div class="ng">Scouting</div>
-  <button class="ni" type="button" data-tab="explore" title="Explore"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><span class="lbl">Explore</span></button>
-  <button class="ni" type="button" data-tab="development" title="Player Development"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5 13V9m5 4V4m5 9V7"/><path d="m4 6 3-2 3 3 5-5"/></svg><span class="lbl">Player Development</span></button>
-  <button class="ni" type="button" data-tab="dof" title="DoF picks"><svg viewBox="0 0 20 20"><path d="M4 16.5V8.5M10 16.5V3.5M16 16.5V11"/><path d="M2.5 16.5h15"/></svg><span class="lbl">DoF picks</span></button>
-  <button class="ni" type="button" data-tab="scatter" title="Scatter"><svg viewBox="0 0 20 20"><path d="M3 3v14h14"/><circle cx="7.5" cy="12" r="1.2"/><circle cx="11" cy="8.5" r="1.2"/><circle cx="14.5" cy="6" r="1.2"/></svg><span class="lbl">Scatter</span></button>
-  <button class="ni" type="button" data-tab="compare" title="Compare"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="6" cy="15" r="1.6"/></svg><span class="lbl">Compare</span><span class="cnt" id="cnt-compare"></span></button>
-  <button class="ni" type="button" data-tab="similar" title="Similar players"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="13" r="3"/><path d="M9.5 9.5 11.5 11.5M2 16c.5-2.5 2-3.5 5-3.5M13 3c2.5 0 4 1.5 4.5 4"/></svg><span class="lbl">Similar players</span></button>
-  <button class="ni" type="button" data-tab="transfers" title="Transfer history"><svg viewBox="0 0 20 20"><path d="M3 6h12l-3-3M17 14H5l3 3"/><path d="M15 6v4M5 10v4"/></svg><span class="lbl">Transfer history</span></button>
-  <button class="ni" type="button" data-tab="contracts" title="Contract &amp; free agents"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M6 7h8M6 10h5M6 13h8"/></svg><span class="lbl">Contract &amp; free agents</span></button>
-  <button class="ni" type="button" data-tab="youthmarket" title="Youth market"><svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="3"/><path d="M4 17c.4-3.2 2.4-5 6-5s5.6 1.8 6 5"/></svg><span class="lbl">Youth market</span></button>
+  <button class="ni" type="button" data-tab="home" title="Home"><svg viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg><span class="lbl">Recruitment</span></button>
+  <button class="ni" type="button" data-tab="squad" title="Squad Assessment"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5 13V7h3v6M12 13V4h3v9"/></svg><span class="lbl">Squad</span></button>
+  <button class="ni" type="button" data-tab="tactic" title="Tactic &amp; best XI"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M10 3v14M3 10h3M14 10h3"/><circle cx="10" cy="10" r="2.2"/></svg><span class="lbl">Tactic & XI</span></button>
   <button class="ni" type="button" data-tab="shortlist" title="Shortlist"><svg viewBox="0 0 20 20"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg><span class="lbl">Shortlist</span><span class="cnt" id="cnt-shortlist"></span></button>
-  <div class="ng">Context</div>
-  <button class="ni" type="button" data-tab="leagues" title="Leagues"><svg viewBox="0 0 20 20"><path d="M3 16h14M5 16V9M10 16V5M15 16v-4"/></svg><span class="lbl">Leagues</span></button>
-  <button class="ni" type="button" data-tab="bench" title="Benchmarks"><svg viewBox="0 0 20 20"><path d="M4 16V4h9l-1.5 3L13 10H4"/></svg><span class="lbl">Benchmarks</span></button>
-  <div class="ng">My club</div>
-  <button class="ni" type="button" data-tab="squad" title="Squad Assessment"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5 13V7h3v6M12 13V4h3v9"/></svg><span class="lbl">Squad Assessment</span></button>
-  <button class="ni" type="button" data-tab="tactic" title="Tactic &amp; best XI"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M10 3v14M3 10h3M14 10h3"/><circle cx="10" cy="10" r="2.2"/></svg><span class="lbl">Tactic &amp; best XI</span></button>
-  <button class="ni" type="button" data-tab="recruitment" title="Recruitment plan"><svg viewBox="0 0 20 20"><path d="M4 4.5h12M4 10h12M4 15.5h8"/><path d="m2.5 4.5 1 1 1.8-2M2.5 10l1 1 1.8-2"/></svg><span class="lbl">Recruitment plan</span></button>
-  <button class="ni" type="button" data-tab="teamcompare" title="Team comparison"><svg viewBox="0 0 20 20"><path d="M3 16V5h5v11M12 16V3h5v13M1.5 16.5h17"/></svg><span class="lbl">Team comparison</span></button>
-  <button class="ni" type="button" data-tab="teams" title="Team intelligence"><svg viewBox="0 0 20 20"><path d="M2.5 17V8l4-3 3.5 3v9M10 17V5l3-2 4.5 3v11M5 17v-3h3v3M13 9h2M13 12h2"/></svg><span class="lbl">Team intelligence</span></button>
-  <button class="ni" type="button" data-tab="clubs" title="Club finder"><svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 5v5c0 4-2.8 6.6-6.5 8-3.7-1.4-6.5-4-6.5-8V5z"/><path d="M7.2 10.2 9.2 12l3.8-4"/></svg><span class="lbl">Club finder</span></button>
-  <button class="ni" type="button" data-tab="philo" title="Philosophy score"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".7"/></svg><span class="lbl">Philosophy score</span></button>
+    <a class="ni" href="journal.html" title="Career Journal" style="text-decoration:none"><svg viewBox="0 0 20 20"><path d="M5 2.5h10v15H5z"/><path d="M7.5 2.5v15M10 7h3M10 10h3"/></svg><span class="lbl">Career Journal</span></a>
+  <details id="focus-advanced-nav" class="focus-advanced-nav"><summary title="Show advanced analysis and original tools">Advanced tools</summary>
+    <button class="ni" type="button" data-tab="explore" title="Explore"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg><span class="lbl">Explore</span></button>
+    <button class="ni" type="button" data-tab="development" title="Player Development"><svg viewBox="0 0 20 20"><path d="M3 16.5h14M5 13V9m5 4V4m5 9V7"/><path d="m4 6 3-2 3 3 5-5"/></svg><span class="lbl">Player Development</span></button>
+    <button class="ni" type="button" data-tab="dof" title="DoF picks"><svg viewBox="0 0 20 20"><path d="M4 16.5V8.5M10 16.5V3.5M16 16.5V11"/><path d="M2.5 16.5h15"/></svg><span class="lbl">DoF picks</span></button>
+    <button class="ni" type="button" data-tab="scatter" title="Scatter"><svg viewBox="0 0 20 20"><path d="M3 3v14h14"/><circle cx="7.5" cy="12" r="1.2"/><circle cx="11" cy="8.5" r="1.2"/><circle cx="14.5" cy="6" r="1.2"/></svg><span class="lbl">Scatter</span></button>
+    <button class="ni" type="button" data-tab="compare" title="Compare"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="6" cy="15" r="1.6"/></svg><span class="lbl">Compare</span><span class="cnt" id="cnt-compare"></span></button>
+    <button class="ni" type="button" data-tab="similar" title="Similar players"><svg viewBox="0 0 20 20"><circle cx="7" cy="7" r="3"/><circle cx="14" cy="13" r="3"/><path d="M9.5 9.5 11.5 11.5M2 16c.5-2.5 2-3.5 5-3.5M13 3c2.5 0 4 1.5 4.5 4"/></svg><span class="lbl">Similar players</span></button>
+    <button class="ni" type="button" data-tab="transfers" title="Transfer history"><svg viewBox="0 0 20 20"><path d="M3 6h12l-3-3M17 14H5l3 3"/><path d="M15 6v4M5 10v4"/></svg><span class="lbl">Transfer history</span></button>
+    <button class="ni" type="button" data-tab="contracts" title="Contract &amp; free agents"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M6 7h8M6 10h5M6 13h8"/></svg><span class="lbl">Contract &amp; free agents</span></button>
+    <button class="ni" type="button" data-tab="youthmarket" title="Youth market"><svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="3"/><path d="M4 17c.4-3.2 2.4-5 6-5s5.6 1.8 6 5"/></svg><span class="lbl">Youth market</span></button>
+    <button class="ni" type="button" data-tab="leagues" title="Leagues"><svg viewBox="0 0 20 20"><path d="M3 16h14M5 16V9M10 16V5M15 16v-4"/></svg><span class="lbl">Leagues</span></button>
+    <button class="ni" type="button" data-tab="bench" title="Benchmarks"><svg viewBox="0 0 20 20"><path d="M4 16V4h9l-1.5 3L13 10H4"/></svg><span class="lbl">Benchmarks</span></button>
+    <button class="ni" type="button" data-tab="recruitment" title="Recruitment plan"><svg viewBox="0 0 20 20"><path d="M4 4.5h12M4 10h12M4 15.5h8"/><path d="m2.5 4.5 1 1 1.8-2M2.5 10l1 1 1.8-2"/></svg><span class="lbl">Recruitment plan</span></button>
+    <button class="ni" type="button" data-tab="teamcompare" title="Team comparison"><svg viewBox="0 0 20 20"><path d="M3 16V5h5v11M12 16V3h5v13M1.5 16.5h17"/></svg><span class="lbl">Team comparison</span></button>
+    <button class="ni" type="button" data-tab="teams" title="Team intelligence"><svg viewBox="0 0 20 20"><path d="M2.5 17V8l4-3 3.5 3v9M10 17V5l3-2 4.5 3v11M5 17v-3h3v3M13 9h2M13 12h2"/></svg><span class="lbl">Team intelligence</span></button>
+    <button class="ni" type="button" data-tab="clubs" title="Club finder"><svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 5v5c0 4-2.8 6.6-6.5 8-3.7-1.4-6.5-4-6.5-8V5z"/><path d="M7.2 10.2 9.2 12l3.8-4"/></svg><span class="lbl">Club finder</span></button>
+    <button class="ni" type="button" data-tab="philo" title="Philosophy score"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="10" r=".7"/></svg><span class="lbl">Philosophy score</span></button>
+  </details>
   <div class="side-foot">
     <button class="ni" type="button" id="btn-import" title="Import season"><svg viewBox="0 0 20 20"><path d="M10 3v10M6 9l4 4 4-4M4 16h12"/></svg><span class="lbl">Import season</span></button>
     <button class="ni" type="button" id="btn-account" title="Account"><svg viewBox="0 0 20 20"><circle cx="10" cy="6.5" r="3"/><path d="M3.5 17c.5-3.3 2.7-5 6.5-5s6 1.7 6.5 5"/></svg><span class="lbl">Account</span></button>
     <button class="ni" type="button" id="btn-settings" title="Settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/></svg><span class="lbl">Settings</span></button>
   <button class="ni" type="button" data-tab="guide" title="Guide"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8 8a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2V12M10 14.5v.1"/></svg><span class="lbl">Guide</span></button>
-    <a class="ni" href="journal.html" title="Career Journal" style="text-decoration:none"><svg viewBox="0 0 20 20"><path d="M5 2.5h10v15H5z"/><path d="M7.5 2.5v15M10 7h3M10 10h3"/></svg><span class="lbl">Career Journal</span></a>
     <button class="ni" type="button" id="btn-install" title="Install app" hidden><svg viewBox="0 0 20 20"><rect x="5.5" y="2.5" width="9" height="15" rx="1.6"/><path d="M10 6v6M7.6 9.8 10 12.2l2.4-2.4M8.5 15h3"/></svg><span class="lbl">Install app</span></button>
     <span class="store" id="store" role="status"><i></i><span>Connecting</span></span>
     <button class="collapse" type="button" id="side-mini" aria-label="Collapse the sidebar" title="Collapse the sidebar"><svg viewBox="0 0 14 14"><path d="M8.5 3 4.5 7l4 4"/></svg></button>
@@ -1986,7 +1992,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
   <section class="view" id="v-shortlist" hidden><div id="sl-root"></div></section>
 
   <!-- TACTIC -->
-  <section class="view" id="v-tactic" hidden>
+  <section class="view" id="v-tactic" hidden><p class="hint">Tactic editor and manual XI pins feed Recruitment. The detailed pitch scores below use the legacy method; use Recruitment for the unified focus score.</p>
     <div class="pagehead"><div><h1>Tactic &amp; best XI</h1><p id="tac-explain">Best XIs maximise combined tactical-role and philosophy fit. Each player is used once. Gold rings mark your players.</p></div></div>
     <div class="panel">
       <div class="grp">
@@ -2366,7 +2372,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
   </section>
 
   <!-- SQUAD STATS -->
-  <section class="view" id="v-squad" hidden>
+  <section class="view" id="v-squad" hidden><p class="hint">Historical checkpoint analysis uses the legacy raw role score. For current recruitment priorities and consistent candidate comparisons, open Recruitment.</p>
     <div class="upgbar"><div><b>Upgrade finder</b><span>Players in the world export who beat your current starters' role scores, slot by slot.</span></div><button class="btn primary" type="button" id="upg-open">Find upgrades</button></div>
     <div id="sq-root"></div></section>
 
@@ -2383,9 +2389,9 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
 </div>
 </div>
 <nav class="bnav" id="bnav" aria-label="Sections">
-  <button type="button" data-tab="home"><svg viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button type="button" data-tab="explore"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>Explore</button>
-  <button type="button" data-tab="compare"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="6" cy="15" r="1.6"/></svg>Compare</button>
+  <button type="button" data-tab="home"><svg viewBox="0 0 20 20"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>Recruit</button>
+  <button type="button" data-tab="squad"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>Squad</button>
+  <button type="button" data-tab="tactic"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h12"/><circle cx="8" cy="5" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="6" cy="15" r="1.6"/></svg>Tactic</button>
   <button type="button" data-tab="shortlist"><svg viewBox="0 0 20 20"><path d="M10 2.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.8l5-.7z"/></svg>Shortlist</button>
   <button type="button" id="bn-more"><svg viewBox="0 0 20 20"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg>More</button>
 </nav>
@@ -3185,7 +3191,8 @@ const LEAGUE_TIER_LABELS = {
   0.15:'Lower youth level'
 };
 const LEAGUE_TIER_EXACT = new Map();
-function addLeagueTier(value, names){ names.forEach(n => LEAGUE_TIER_EXACT.set(norm(n), value)); }
+const LEAGUE_TIER_CONFLICTS = new Set();
+function addLeagueTier(value,names){names.forEach(n=>{const k=norm(n);if(LEAGUE_TIER_EXACT.has(k)&&LEAGUE_TIER_EXACT.get(k)!==value)LEAGUE_TIER_CONFLICTS.add(k);LEAGUE_TIER_EXACT.set(k,value);});}
 addLeagueTier(1, ['Premier League','English Premier League','LaLiga','LaLiga EA Sports','La Liga','La Liga EA Sports','Bundesliga','Serie A','Serie A Enilive','Serie A TIM','Ligue 1 McDonald\'s','Ligue 1 Uber Eats']);
 addLeagueTier(0.85, ['Eredivisie','Liga Portugal Betclic','Primeira Liga','Liga Portugal','Jupiler Pro League','Belgian Pro League','Trendyol Süper Lig','Turkish Super Lig','William Hill Premiership','Scottish Premiership','ADMIRAL Bundesliga','Austrian Bundesliga','Credit Suisse Super League','Swiss Super League','Major League Soccer','MLS','Liga BBVA MX','Campeonato Brasileiro Série A Assaí','Campeonato Brasileiro Serie A','Liga Profesional de Fútbol','Liga Profesional de Futbol','Saudi Pro League','J-League 1','J League 1','Hana 1Q K League 1','K League 1','Sky Bet Championship','EFL Championship']);
 addLeagueTier(0.75, ['Ligue 1','Ligue 2 BKT','Ligue 2','Serie BKT','Serie B','2. Bundesliga','Sky Bet League One','Keuken Kampioen Divisie','Liga Portugal SABSEG','Liga BBVA Expansión MX','Liga BBVA Expansion MX','United Soccer League Championship','Campeonato Brasileiro Série B Betano','Campeonato Brasileiro Serie B','Liga 1 Te Apuesto','Primera Nacional','Primera División de Venezuela','Primera Division de Venezuela','Primera División de Bolivia','Primera Division de Bolivia','Campeonato Nacional Ascenso Betsson','LigaPro Bet593 Serie B','J-League 2','Hana 1Q K League 2','Thai League 2','CFA China League One','Iranian Azadegan League']);
@@ -3209,6 +3216,7 @@ addLeagueTier(0.15, `Spanish U19 Division 2|Spanish U19 Division 2 Group 10|Span
 function leagueTier(div){
   const d = norm(div);
   if (!d) return null;
+  if(LEAGUE_TIER_CONFLICTS.has(d))return null; // no silent conflicting tier assignment
   if (LEAGUE_TIER_EXACT.has(d)) return LEAGUE_TIER_EXACT.get(d);
   // Spanish pyramid: explicit levels take precedence over generic division-name rules.
   if (/^(la ?liga|laliga)(?: ea sports)?$/.test(d)) return 1;
@@ -4315,14 +4323,14 @@ function renderShortlist(){
     const fitHtml = isP ? '' : (!S.save.myClub ? '<span class="rl-sub">Set My Club</span>' : fit ? '<span class="rl-chip '+(gap != null && gap > 0 ? 'up' : 'neu')+'">'+(gap != null && gap > 0 ? 'Upgrade +' + gap : gap === 0 ? 'Level' : 'Depth')+'</span><small class="rlb">'+esc(SLOT_LABEL[fit.slot.code])+' · '+esc(roleShort(fit.slot.role))+'</small><small class="rlb">Candidate '+fit.score+' · '+(fit.slot.st ? 'Starter '+esc(fit.slot.st.p.name)+' ('+fit.slot.st.sc+')' : 'No current starter')+'</small><small class="rlb">'+(gap != null ? 'Difference '+(gap > 0 ? '+' : '')+gap : 'No starter score to compare')+'</small>' : unplacedKeys.has(x.key) ? '<span class="rl-chip sil">No tactic fit</span>' : '<span class="rl-sub">No scored fit</span>');
     h += `<tr data-key="${esc(x.key)}" class="st-${st}${p ? '' : ' gone'}"><td><span class="plc"><span class="ini sl${mine ? ' mine' : ''}">${esc(initials(x.name))}</span><span class="pn"><button type="button" class="nml" data-open="${esc(x.key)}"${p ? '' : ' disabled'}>${esc(x.name)}</button>${copyBtn(x.name)}<small>${esc(p ? p.club : x.club)} · ${esc(shortLeague(p ? p.div : x.div))}${p ? '' : ` · not in ${esc(S.season ? S.season.label : 'this season')}`}</small></span>${mine ? '<span class="mc-tag">MY CLUB</span>' : ''}${ci >= 0 ? `<span class="letter" style="--c:${PCOL[ci]};width:20px;height:20px;font-size:12px">${LETTERS[ci]}</span>` : ''}</span></td>
       <td class="num">${esc(p ? p.age : x.age ?? '–')}</td><td>${esc(p ? p.pos : x.pos)}</td>
-      <td class="num">${sc != null ? `<span class="sbadge" style="--b:${pctCol(sc)}">${sc}</span><small class="rlb">${esc(r ? roleShortAbbr(r) : '')}</small>${slSince(x, p)}` : '–'}</td>
+      <td class="num">${sc != null ? `<span class="sbadge" style="--b:${pctCol(sc)}">${sc}</span><small class="rlb">${esc(r ? roleShortAbbr(r) : '')}</small>${slSince(x, p)}` : '–'}${x.focusEvidence?`<small class="rlb">Focus at shortlist: ${Math.round(x.focusEvidence.score)} · ${Math.round(x.focusEvidence.coverage*100)}% evidence · ${esc(x.focusEvidence.profile||'standard')}</small>`:''}</td>
       ${isP ? (() => { const ag = p && r ? ageScore(p, r) : null, sh = p ? minShare(p) : null; return `<td class="num">${ag != null ? `<span class="sbadge" style="--b:${pctCol(ag)}">${ag}</span>` : '–'}</td><td class="num nw">${p ? Math.round(p.mins || 0).toLocaleString() + (sh != null ? `<small class="rlb">${Math.round(sh * 100)}% of league mins</small>` : '') : '–'}</td>`; })() : `<td>${fitHtml}</td>`}
       <td class="num">${esc(p ? valueTxt(p) : (x.tv || '–'))}</td><td class="num">${p ? esc(contractYear(p)) + (p.expY != null && p.expY <= 1.1 ? '<small class="rlb">expiring</small>' : '') : '–'}</td>
       <td><label class="sr" for="sls-${esc(x.key)}">Status</label><select id="sls-${esc(x.key)}" class="slsel" data-st="${esc(x.key)}">${SL_STATUS.map(([k, l]) => `<option value="${k}"${k === st ? ' selected' : ''}>${l}</option>`).join('')}</select></td>
       <td class="rs"><label class="sr" for="slr-${esc(x.key)}">Reason or note</label><input id="slr-${esc(x.key)}" type="text" data-rs="${esc(x.key)}" value="${esc(x.reason || '')}" placeholder="${st === 'rejected' ? 'Why? e.g. refused, wants Champions League' : 'Add a note'}"></td>
       <td class="num pclub">${esc(x.season || '')}</td>
       <td class="acts"><button type="button" class="addbtn" data-c="${esc(x.key)}"${p ? '' : ' disabled'}>${ci >= 0 ? 'In Compare' : 'Compare'}</button><button type="button" class="iconbtn del" data-rm="${esc(x.key)}" aria-label="Remove ${esc(x.name)} from the ${LIST_NAME[K]}" title="Remove">×</button></td></tr>`; });
-  h += `</tbody></table></div><p class="hint" style="margin-top:10px">Statuses and notes are saved with this save and go into its backup.</p>`;
+  h += `</tbody></table></div><p class="hint" style="margin-top:10px">Statuses, notes and saved focus evidence go into your save backup. Other scores and squad-fit columns on this detailed page use legacy methods. Mark a player Signed to review his later recorded output in Recruitment.</p>`;
   root.innerHTML = h; bindSl(root);
 }
 function slIcon(k){ if (k === 'signed') return ok_icon(); if (k === 'rejected') return `<svg class="ic" width="13" height="13" viewBox="0 0 14 14" aria-label="Rejected"><circle cx="7" cy="7" r="5.6" fill="none" stroke="var(--flag)" stroke-width="1.4"/><path d="M5 5l4 4M9 5 5 9" stroke="var(--flag)" stroke-width="1.4" stroke-linecap="round"/></svg>`; return ''; }
@@ -4787,7 +4795,7 @@ function cmDraw(kind,youth){
   root.querySelectorAll('[data-cm-sort]').forEach(head=>{head.addEventListener('click',()=>{const key=head.dataset.cmSort;if(CM.sort[kind]===key)CM.dir[kind]=CM.dir[kind]==='asc'?'desc':'asc';else{CM.sort[kind]=key;CM.dir[kind]=key==='score'?'desc':'asc';}cmDraw(kind,youth);});head.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();head.click();}});});
   const base=mode==='free'?'Players explicitly identified as Free Transfer, Free Agent or Unattached.':mode==='all'?'All under-21 players in the current import, regardless of contract status or role compatibility. Players without a valid score appear after scored players.':mode==='6'?'Contract expiry dates after '+built.asOf.toLocaleDateString('en-GB')+' and on or before '+built.limit6.toLocaleDateString('en-GB')+'.': 'Contract expiry dates after '+built.limit6.toLocaleDateString('en-GB')+' and on or before '+built.limit12.toLocaleDateString('en-GB')+'.';
   const unknown=S.season.players.filter(p=>(kind!=='youth'||(p.age!=null&&p.age<21))&&!cmExpiry(p)&&!cmFreeAgent(p)).length;
-  $('cm-note-'+kind).textContent=base+' Ranked by tactic fit; role fit and philosophy are shown separately. If philosophy evidence is insufficient, tactic fit falls back to role fit. Players without a usable role score remain visible. '+(mode==='6'||mode==='12'?unknown.toLocaleString()+' players have no recognised expiry date and are not counted in either expiry window. ':'')+' Sorted by '+({name:'player name',position:'position',age:'age',score:'role score',minutes:'minutes',value:'transfer value',wage:'wage',expiry:'contract expiry'}[CM.sort[kind]]||'role score')+' ('+(CM.dir[kind]==='asc'?'ascending':'descending')+'). Transfer value is not a transfer fee. Only the latest imported season is searched.';
+  $('cm-note-'+kind).textContent=base+' Ranked by tactic fit; role fit and philosophy are shown separately. If philosophy evidence is insufficient, legacy tactic fit uses a neutral philosophy value of 50. Players without a usable role score remain visible. '+(mode==='6'||mode==='12'?unknown.toLocaleString()+' players have no recognised expiry date and are not counted in either expiry window. ':'')+' Sorted by '+({name:'player name',position:'position',age:'age',score:'role score',minutes:'minutes',value:'transfer value',wage:'wage',expiry:'contract expiry'}[CM.sort[kind]]||'role score')+' ('+(CM.dir[kind]==='asc'?'ascending':'descending')+'). Transfer value is not a transfer fee. Only the latest imported season is searched.';
 }
 
 /* ---------------- Season progress ---------------- */
@@ -4816,7 +4824,7 @@ const FREE_TABS = new Set(['guide','shortlist','philo']);
 const ALL_TABS = new Set(['squad','home','dof','philo','clubs','teams','explore','development','scatter','compare','similar','transfers','contracts','youthmarket','shortlist','tactic','recruitment','teamcompare','bench','leagues','guide']);
 const TAB_INFO = {home:['Overview','Home'], dof:['Scouting','DoF picks'], philo:['My club','Philosophy score'], clubs:['My club','Club finder'], teams:['Context','Team intelligence'], explore:['Scouting','Explore'], development:['Scouting','Player Development'], scatter:['Scouting','Scatter'], compare:['Scouting','Compare'], similar:['Scouting','Similar Player Finder'], transfers:['My club','Transfer history'], contracts:['Scouting','Contract & Free Agents'], youthmarket:['Scouting','Youth Market'], shortlist:['Scouting','Shortlist'], leagues:['Context','Leagues'], bench:['Context','Benchmarks'],
   squad:['My club','Squad Assessment'], tactic:['My club','Tactic & best XI'], teamcompare:['My club','Team comparison'], recruitment:['My club','Recruitment plan'], journal:['My club','Journal'], manifesto:['Philosophy','Manifesto'], blueprint:['Philosophy','Blueprint'], guide:['Help','Guide']};
-function setTab(t){ if (!ALL_TABS.has(t)) t = 'home'; S.tab = t; $('main').classList.toggle('wide', t === 'home' || t === 'dof' || t === 'philo' || t === 'clubs' || t === 'teams'); try { localStorage.setItem('rlabp-tab', t); } catch(e){}
+function setTab(t){ if (!ALL_TABS.has(t)) t = 'home'; S.tab = t; const an=$('focus-advanced-nav'); if(an&&an.querySelector('[data-tab="'+t+'"]'))an.open=true; $('main').classList.toggle('wide', t === 'home' || t === 'dof' || t === 'philo' || t === 'clubs' || t === 'teams'); try { localStorage.setItem('rlabp-tab', t); } catch(e){}
   document.querySelectorAll('.side [data-tab], .bnav [data-tab]').forEach(b => { if (b.classList.contains('logo') || b.id === 'avatar') return; if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const inf = TAB_INFO[t] || ['', t]; $('crumb').innerHTML = `<span class="grp-lbl">${esc(inf[0])}</span><span class="sep">/</span><b>${esc(inf[1])}</b>`;
   const ok = FREE_TABS.has(t) || !!S.season;
@@ -5092,7 +5100,7 @@ function wsCrest(sv){ if (sv.badge) return `<img ${imgAttrs(sv.badge)} alt="">`;
 async function openSave(id, label){
   await flushAll(); await mgr();
   S.save = S.saves.find(s => s.id === id) || S.saves[0]; if (!S.save) return;
-  ensureSaveDefaults(S.save); setAccent(S.save.accent); SQ.season = null; SQ.ckId = null;
+  ensureSaveDefaults(S.save); setAccent(S.save.accent); SQ.season = null; SQ.ckId = null; SQ_WORLD_CACHE.clear();
   const ss = seasonsSorted(S.save); fillSaveSelect();
   if (!ss.length){ S.season = null; clearCaches(); $('loading').hidden = true; setTab(S.tab); Store.setMeta({active:S.save.id}); return; }
   const target = ss.find(x => x.label === label) || ss[ss.length-1];
@@ -5738,18 +5746,19 @@ function periodObj(cur, prev){
   const C = cur.cols, T = new Set(cur.text || []), ck = rowKeys(C,cur.rows,'cur:'+(cur.importedAt||'snapshot')), pk = rowKeys(prev.cols,prev.rows,'prev:'+(prev.importedAt||'snapshot'));
   const pm = new Map(prev.rows.map((r,i) => [pk[i], r])), pi = Object.fromEntries(prev.cols.map((c, i) => [c, i])), ci = Object.fromEntries(C.map((c, i) => [c, i]));
   const rows = cur.rows.map((r,i) => {
-    const p = pm.get(ck[i]); if (!p) return r.slice();
+    const p = pm.get(ck[i]); if (!p) return r.map((v,j)=>T.has(C[j])||PKEEP.has(C[j])?v:null); // unknown prior baseline, not a cumulative interval
     const pv = c => pi[c] != null ? p[pi[c]] : null;
-    const m2 = num(r[ci['Mins']]) || 0, m1 = num(pv('Mins')) || 0, dm = m2 - m1;
-    const a2 = ci['Apps'] != null ? (num(r[ci['Apps']]) || 0) : 0, a1 = num(pv('Apps')) || 0;
+    const m2=num(r[ci['Mins']]),m1=num(pv('Mins')),dm=m2==null||m1==null||m2<m1?null:m2-m1;
+    const a2=ci['Apps']!=null?num(r[ci['Apps']]):null,a1=num(pv('Apps'));
     const out = r.slice();
     C.forEach((c, j) => {
       if (T.has(c) || PKEEP.has(c)) return; const v2 = num(r[j]), v1 = num(pv(c));
       if (PNULL.has(c)){ out[j] = null; return; }
       if (RATIO[c]){ out[j] = undefined; return; }
-      if (c === 'Av Rat'){ out[j] = (a2 - a1) > 0 && v2 != null ? (v2 * a2 - (v1 || 0) * a1) / (a2 - a1) : null; return; }
-      if (/\/90$/.test(c)){ out[j] = dm > 0 && (v2 != null || v1 != null) ? ((v2 || 0) * m2 - (v1 || 0) * m1) / dm : null; return; }
-      out[j] = (v2 == null && v1 == null) ? null : Math.max(0, (v2 || 0) - (v1 || 0));
+      if (c === 'Av Rat'){out[j]=a2!=null&&a1!=null&&a2>a1&&v2!=null&&(v1!=null||a1===0)?(v2*a2-(a1===0?0:v1*a1))/(a2-a1):null;return;}
+      const signed=c==='xGP'||c==='xGP/90';
+      if (/\/90$/.test(c)){const delta=dm>0&&v2!=null&&(v1!=null||m1===0)?(v2*m2-(m1===0?0:v1*m1))/dm:null;out[j]=delta!=null&&(signed||delta>=0)?delta:null;return;}
+      const delta=v2!=null&&v1!=null&&dm!=null?v2-v1:null;out[j]=delta!=null&&(signed||delta>=0)?delta:null;
     });
     C.forEach((c, j) => { if (out[j] !== undefined) return; const [a, b, k] = RATIO[c]; const A = ci[a] != null ? num(out[ci[a]]) : null, B = ci[b] != null ? num(out[ci[b]]) : null; out[j] = (A != null && B > 0) ? A / B * k : null; });
     return out;
@@ -5764,16 +5773,30 @@ function blockLabel(cks, i){ const a = i > 0 ? monLabel(cks[i - 1].date) : 'Star
 
 /* league pool for percentiles, raw values (no league adjustment) */
 function scopeOK(p, scope){ if (scope === 'mine') return p.div === (S.save && S.save.myLeague); if (scope === 'big5') return BIG5.test(p.div || ''); return true; }
-function bpVal(p, key){ if (key === 'G+A/90'){ const g = p.s['Gls/90'], a = p.s['Asts/90']; return (g == null && a == null) ? null : (g || 0) + (a || 0); } const v = p.s[key]; return v == null ? null : v; }
+function bpVal(p, key){ if (key === 'G+A/90'){ const g = p.s['Gls/90'], a = p.s['Asts/90']; return (g == null || a == null) ? null : g + a; } const v = p.s[key]; return v == null ? null : v; }
 const bpDir = key => key === 'G+A/90' ? 1 : dirOf(key);
 const bpFloorOK = (p, key) => key === 'G+A/90' || floorOK(p, key);
-function rawPool(st, key, scope){
-  const nd = defOut(st), ck = st + '|' + key + '|' + scope + (nd ? '|nd' : ''); let a = POOLC.get(ck); if (a) return a;
-  a = S.season ? S.season.players.filter(p => inStrata(p, st) && p.mins >= POOL_MIN && scopeOK(p, scope) && bpFloorOK(p, key) && !(nd && isDefListed(p))).map(p => bpVal(p, key)).filter(v => v != null).sort((x, y) => x - y) : [];
-  POOLC.set(ck, a); return a;
+// Historical checkpoints only use a world export from their own season.
+async function worldPoolFor(label){
+  if(!S.save||!label)return null;
+  if(S.season&&S.season.label===label)return S.season;
+  const entry=seasonsSorted(S.save).find(e=>e.label===label);
+  if(!entry)return null;
+  const save=S.save,key=save.id+'|'+label+'|'+JSON.stringify(entry.ref);try{if(!SQ_WORLD_CACHE.has(key)){const promise=Store.getSeason(entry.ref).then(obj=>{if(!obj)return null;const se=processSeason(obj,label,{checkLeagues:true});se.progress=progOf(entry);se.poolMin=poolMinFor(se.progress);return se;});SQ_WORLD_CACHE.set(key,promise);while(SQ_WORLD_CACHE.size>5)SQ_WORLD_CACHE.delete(SQ_WORLD_CACHE.keys().next().value);}return await SQ_WORLD_CACHE.get(key);}catch(e){SQ_WORLD_CACHE.delete(key);console.warn('Historical world pool unavailable',e);return null;}
 }
-function sqPct(p, key, st, scope){ if (!S.season || !bpFloorOK(p, key)) return null; return pctIn(bpVal(p, key), rawPool(st, key, scope), bpDir(key)); }
-function sqScore(p, role, scope){ if (!S.season || !role || !p) return null; return roleFamilyScore(role, key => sqPct(p, key, role.strata, scope)); }
+const SQ_WORLD_CACHE=new Map();
+let SQ_POOL_SEQ=0;
+const SQ_POOL_IDS=new WeakMap();
+function rawPool(st,key,scope,season=S.season){
+  if(!season)return [];
+  if(!SQ_POOL_IDS.has(season))SQ_POOL_IDS.set(season,++SQ_POOL_SEQ);
+  const nd=defOut(st),ck=SQ_POOL_IDS.get(season)+'|'+st+'|'+key+'|'+scope+'|'+(S.save?.myLeague||'')+(nd?'|nd':'');
+  if(POOLC.has(ck))return POOLC.get(ck);
+  const a=season.players.filter(p=>inStrata(p,st)&&p.mins>=(season.poolMin||poolMinFor(progOf(season)))&&scopeOK(p,scope)&&bpFloorOK(p,key)&&!(nd&&isDefListed(p))).map(p=>bpVal(p,key)).filter(v=>v!=null).sort((x,y)=>x-y);
+  POOLC.set(ck,a);return a;
+}
+function sqPct(p,key,st,scope,season=S.season){if(!season||!bpFloorOK(p,key))return null;return pctIn(bpVal(p,key),rawPool(st,key,scope,season),bpDir(key));}
+function sqScore(p,role,scope,season=S.season){if(!season||!role||!p)return null;return roleFamilyScore(role,key=>sqPct(p,key,role.strata,scope,season));}
 function tierOf(row, v){
   if (v == null || !row[4]) return 'na'; const dir = row[5], E = row[6], G = row[7], F = row[8];
   if (dir > 0){ if (v >= E) return 'elite'; if (G != null && v >= G) return 'good'; if (F != null && v >= F) return 'floor'; return 'below'; }
@@ -5873,13 +5896,13 @@ function sqSlotGroup(slot){
   if (position === 'ST') return 'Attack';
   return 'Other';
 }
-function sqRoleAssessment(players, tac){
+function sqRoleAssessment(players,tac,pool=S.season){
   const slots = FORMATIONS[tac.formation] || [], candidates = players.filter(p => (p.mins || 0) >= 270);
   const scores = slots.map(slot => {
     const role = roleById[tac.roles && tac.roles[slot]];
     return candidates.map(p => {
       const eligible = SLOT[slot].need.some(x => p.slots && p.slots.has(x));
-      return eligible && role ? sqScore(p, role, SQ.scope) : null;
+      return eligible && role ? sqScore(p,role,SQ.scope,pool) : null;
     });
   });
   const BIG = 1000000, n = Math.max(candidates.length, slots.length);
@@ -5891,7 +5914,7 @@ function sqRoleAssessment(players, tac){
     // The best-XI assignment remains unique. Depth is positional, not role-gated,
     // and includes low-minute or unscored squad members.
     const depth = players.filter(q => SLOT[slot].need.some(x => q.slots && q.slots.has(x)))
-      .map(q => ({p:q,sc:role ? sqScore(q, role, SQ.scope) : null}))
+      .map(q => ({p:q,sc:role ? sqScore(q,role,SQ.scope,pool) : null}))
       .sort((a,b) => (b.sc ?? -1) - (a.sc ?? -1) || (b.p.mins || 0) - (a.p.mins || 0));
     return {slot, group:sqSlotGroup(slot), role, player:p, score:p?scores[i][j]:null, depth};
   });
@@ -5901,8 +5924,9 @@ function sqRating(items){
   return v.length ? Math.round(v.reduce((a,b)=>a+b,0)/v.length) : null;
 }
 function sqScoreLabel(v){ return v==null ? 'Not enough data' : (v/10).toFixed(1)+'/10'; }
+let SQ_RENDER_REQUEST=0;
 async function renderSquadStats(){
-  const root=$('sq-root'); if(!root)return;
+  const request=++SQ_RENDER_REQUEST,root=$('sq-root'); if(!root)return;
   if(!S.save){root.innerHTML=emptySaveHtml('squad');return;}
   ensureSaveDefaults(S.save);
   if(!SQ.bound){bindSquad(root);SQ.bound=true;}
@@ -5936,7 +5960,8 @@ async function renderSquadStats(){
   if(!view||!view.players||!view.players.length){
     root.innerHTML=`<div class="panel"><div class="phead"><h2>Squad Assessment</h2><p>${esc(s.name||'Selected save')}</p></div>${modeTabs}<div class="grp"><p class="hint">${s.myClub?'No squad rows are available for '+esc(s.myClub)+' in this season. Add a squad checkpoint or check your club setting.':'Set your club in Save settings, then add a squad checkpoint.'}</p><button class="btn primary" type="button" data-sq="add">Add squad checkpoint</button></div></div>`;return;
   }
-  const players=view.players, tacs=tacticList(), tac=tacs.find(t=>t.id===(SQ.tacId||s.sq.assessmentTactic||''))||tacs[0], assessment=sqRoleAssessment(players,tac);
+  const pool=await worldPoolFor(SQ.season);if(request!==SQ_RENDER_REQUEST||S.save!==s)return;
+  const players=view.players,tacs=tacticList(),tac=tacs.find(t=>t.id===(SQ.tacId||s.sq.assessmentTactic||''))||tacs[0],assessment=sqRoleAssessment(players,tac,pool);
   const groups=['Goalkeepers','Defence','Defensive midfield','Midfield','Attacking midfield','Attack'];
   const groupData=groups.map(name=>{const a=assessment.filter(x=>x.group===name);return {name,items:a,rating:sqRating(a),covered:a.filter(x=>x.score!=null).length,total:a.length,depth:a.reduce((n,x)=>n+x.depth.length,0)};}).filter(x=>x.total);
   const rated=assessment.filter(x=>x.score!=null), overall=sqRating(assessment);
@@ -5983,7 +6008,7 @@ async function renderSquadStats(){
       <div class="kpi"><div class="k"><span>Contracts expiring within 12 months</span></div><div class="v">${expiring}</div><div class="s">Only players with a readable contract end date are counted.</div></div>
       <div class="kpi"><div class="k"><span>Recorded weekly wages</span></div><div class="v">${wagePlayers.length?esc(wageTotal.toLocaleString()):'—'}</div><div class="s">${wagePlayers.length} of ${players.length} players have wage data. This is not a sustainability verdict without a budget or wage cap.</div></div>
     </div></div>
-    <p class="hint" style="padding:0 18px 16px">Method: role-fit index is the mean of measurable best-XI role percentiles, divided by ten. It is a tactical screening measure, not a prediction of league results. Position depth is based on listed positional eligibility; role scores are shown separately and may be unavailable. Comparison percentiles use the selected world-import pool.</p>
+    <p class="hint" style="padding:0 18px 16px">Method: role-fit index is the mean of measurable best-XI role percentiles, divided by ten. It is a tactical screening measure, not a prediction of league results. Position depth is based on listed positional eligibility; role scores are shown separately and may be unavailable. Comparison percentiles use ${pool?'the latest available world export for '+esc(SQ.season)+' (not necessarily the checkpoint date)':'no pool: no same-season world export is available, so role scores are withheld'}. The Your league scope uses the currently selected club league.</p>
   </div>`;
 }
 function isAcad(s, p){ const o = s.sq.acad[p.key]; if (o === true || o === false) return o; return /club/i.test(p.hg || ''); }
@@ -6021,20 +6046,20 @@ let plKey = null;
 async function openPlayer(key, fallbackPlayer=null){
   plKey = key; const s = S.save; const all = sortCks(s.checkpoints).filter(c => c.ref); const cks = all.filter(c => c.season === SQ.season);
   const cols = []; // [{label, p}]
-  for (let i = 0; i < cks.length; i++){ const b = await blockOf(cks, i, SQ.season); cols.push({label:blockLabel(cks, i), sub:cks[i].label, p:b.byKey.get(key)}); }
+  for (let i = 0; i < cks.length; i++){ const b = await blockOf(cks, i, SQ.season); cols.push({label:blockLabel(cks,i),sub:cks[i].label,p:b.byKey.get(key),poolSeason:SQ.season}); }
   const lastCk = cks[cks.length - 1]; const std = lastCk ? await stdOf(lastCk, SQ.season) : null; const me = std ? std.byKey.get(key) : null;
-  cols.push({label:'Season to date', sub:SQ.season, p:me, std:true});
+  cols.push({label:'Season to date',sub:SQ.season,p:me,std:true,poolSeason:SQ.season});
   const otherSeasons = [...new Set(all.map(c => c.season))].filter(x => x !== SQ.season).sort();
-  for (const se of otherSeasons){ const lc = all.filter(c => c.season === se).pop(); const st = await stdOf(lc, se); const p = st.byKey.get(key); if (p) cols.push({label:se, sub:'Full record', p}); }
-  if (!cols.some(c => c.p) && fallbackPlayer) cols.push({label:'Current dataset',sub:S.season?.label||'Current season',p:fallbackPlayer});
-  else if (!me && fallbackPlayer) cols.push({label:'Current dataset',sub:S.season?.label||'Current season',p:fallbackPlayer});
+  for (const se of otherSeasons){ const lc = all.filter(c => c.season === se).pop(); const st = await stdOf(lc, se); const p = st.byKey.get(key); if (p) cols.push({label:se,sub:'Full record',p,poolSeason:se}); }
+  if((!cols.some(c=>c.p)||!me)&&fallbackPlayer)cols.push({label:'Current dataset',sub:S.season?.label||'Current season',p:fallbackPlayer,poolSeason:S.season?.label});
+  const refs=new Map();for(const se of new Set(cols.map(c=>c.poolSeason).filter(Boolean)))refs.set(se,await worldPoolFor(se));if(plKey!==key||S.save!==s)return;cols.forEach(c=>{c.pool=refs.get(c.poolSeason)||null;});
   const any = cols.find(c => c.p) ; if (!any){ toast('No stats for that player in these checkpoints'); return; }
   const base = me || any.p; const pr = profOf(base); const b = BP_BY[pr]; const role = roleFor(base, pr);
   $('pl-title').textContent = base.name; $('pl-sub').textContent = `${base.age != null ? base.age + ', ' : ''}${base.pos || ''}${base.hg && base.hg !== '-' ? ' · ' + base.hg : ''}${base.uid ? ' · UID ' + base.uid : ' · No FM UID'} · ${base.identityType === 'fm-uid' ? 'UID-tracked' : base.identityType === 'name-club-fallback' ? 'Name + club fallback' : base.identityType === 'duplicate-fm-uid' ? 'Duplicate UID · isolated record' : 'Ambiguous fallback · isolated record'}`;
   const scope = SQ.scope, stv = role ? role.strata : null;
   const head = `<tr><th>Stat</th>${cols.map(c => `<th class="num">${esc(c.label)}<div class="pclub" style="font-weight:400">${esc(c.p ? [c.p.club,c.sub].filter(Boolean).join(' · ') : (c.sub || ''))}</div></th>`).join('')}</tr>`;
-  const line = (lab, fn) => `<tr><td class="pname">${lab}</td>${cols.map(c => `<td class="num">${c.p ? fn(c.p) : '–'}</td>`).join('')}</tr>`;
-  const bpRows = b ? b.rows.map(row => line(esc(row[0]), p => { if (!row[4]) return '<span class="tier t-na"><b>page</b></span>'; const v = bpVal(p, row[4]), ok = bpFloorOK(p, row[4]); let t = (v == null || !ok || p.mins < 270) ? 'na' : tierOf(row, v); const pc = ok && v != null ? sqPct(p, row[4], stv, scope) : null; return `<span class="tier t-${t}"><b>${v == null ? '–' : fmt(v, row[4])}</b><small>${pc == null || p.mins < 270 ? '' : 'pct ' + Math.round(pc)}</small></span>`; })).join('') : '';
+  const line = (lab, fn) => `<tr><td class="pname">${lab}</td>${cols.map(c => `<td class="num">${c.p ? fn(c.p,c) : '–'}</td>`).join('')}</tr>`;
+  const bpRows = b ? b.rows.map(row => line(esc(row[0]), (p,c) => { if (!row[4]) return '<span class="tier t-na"><b>page</b></span>'; const v = bpVal(p, row[4]), ok = bpFloorOK(p, row[4]); let t = (v == null || !ok || p.mins < 270) ? 'na' : tierOf(row, v); const pc = ok && v != null ? sqPct(p,row[4],stv,scope,c.pool) : null; return `<span class="tier t-${t}"><b>${v == null ? '–' : fmt(v, row[4])}</b><small>${pc == null || p.mins < 270 ? '' : 'pct ' + Math.round(pc)}</small></span>`; })).join('') : '';
   const extraSection = (label, keys) => `<tr class="cat"><td colspan="${cols.length + 1}" style="background:var(--raised);font:600 .9rem/1 var(--display);color:var(--muted)">${label}</td></tr>` + keys.map(k => line(statLabel(k), p => fmt(p.s[k], k))).join('');
   const generalExtra = extraSection('Additional performance metrics', ['npxG/90', 'xA/90', 'npG-npxG/90', 'Pr passes/90']);
   const defensiveExtra = extraSection('Defending, reading & aerial work', ['Tck W/90', 'Tck/90', 'Tck R', 'TklW+Int/90', 'Poss Won/90', 'K Tck/90', 'K Tck share', 'Fls/Tck', 'Errors/90', 'Cards/90', 'Fls/90', 'Int/90', 'Blk/90', 'Clr/90', 'Shts Blckd/90', 'Def actions/90', 'Box def/90', 'Hdr %', 'Hdrs W/90', 'Aer A/90', 'K Hdrs/90', 'K Hdr share', 'Hdrs L/90', 'Pres A/90', 'Pres C/90', 'Press success', 'Pres/km']);
@@ -6048,10 +6073,10 @@ async function openPlayer(key, fallbackPlayer=null){
     <div class="tablewrap"><table><thead>${head}</thead><tbody>
       ${line('Minutes', p => Math.round(p.mins || 0))}${line('Appearances', p => p.s['Apps'] == null ? '–' : p.s['Apps'] + (p.s['Sub Apps'] ? ` (${p.s['Sub Apps']} sub)` : ''))}${line('Average rating', p => p.s['Av Rat'] != null ? p.s['Av Rat'].toFixed(2) : '–')}
       ${b ? `<tr class="cat"><td colspan="${cols.length + 1}" style="background:var(--raised);font:600 .9rem/1 var(--display);color:var(--muted)">Blueprint: ${esc(b.name)}</td></tr>` : ''}${bpRows}
-      <tr><td class="pname">Role score</td>${cols.map(c => `<td class="num">${c.p && c.p.mins >= 270 ? scoreHtml(sqScore(c.p, role, scope)) : '–'}</td>`).join('')}</tr>
+      <tr><td class="pname">Role score</td>${cols.map(c => `<td class="num">${c.p && c.p.mins >= 270 ? scoreHtml(sqScore(c.p,role,scope,c.pool)) : '–'}</td>`).join('')}</tr>
       <tr class="cat"><td colspan="${cols.length + 1}" style="background:var(--raised);font:600 .9rem/1 var(--display);color:var(--muted)">Underlying numbers</td></tr>${generalExtra}${defensiveExtra}${goalkeeperExtra}
     </tbody></table></div>
-    <p class="hint">Blocks under 270 minutes aren’t graded. Percentiles use the pool chosen in Rank against.</p>`;
+    <p class="hint">Blocks under 270 minutes aren’t graded. Each column uses the latest available world export of its own season and the chosen scope; missing world pools withhold scores. The benchmark may not match the exact checkpoint date.</p>`;
   openDialog('dlg-player');
 }
 $('pl-body').addEventListener('change', async e => {
@@ -6774,7 +6799,7 @@ function philoOf(p, role){ if (!p || !role || !S.season) return null;
   PHC.set(ck, out); return out; }
 function philo(p, role){ const o = philoOf(p, role); return o ? o.v : null; }
 function phBand(v){ return v == null ? null : v >= 70 ? 'fit' : v >= 50 ? 'coach' : 'against'; }
-const PH_BAND = {fit:'Fits the idea', coach:'Coachable', against:'Against the idea'};
+const PH_BAND = {fit:'High measured style output', coach:'Mixed measured style output', against:'Low measured style output'};
 function phChip(v){ const b = phBand(v); if (!b) return ''; return `<span class="phc ${b}">${b === 'fit' ? '✓ ' : b === 'against' ? warn_icon() : ''}${PH_BAND[b]}</span>`; }
 // The character test reads the Personality column; the export has no attributes for intelligence or technique
 const CH_PASS = new Set(['model citizen','model professional','professional','perfectionist','resolute','determined','driven','iron willed','resilient']);
@@ -8157,7 +8182,19 @@ if(globalThis.RLMoneyball){
         familyOf:roleFamilyOf,inStrata,hungarian,poolMinutes:POOL_MIN,reliableMinutes:confMid(),
         slots:(FORMATIONS[tac.formation]||[]).map(code=>({code,label:SLOT_LABEL[code],role:roleById[tac.roles[code]],need:SLOT[code].need})),
         isMine,pins:xiPins(tac),statLabel:sLabel,legacy:()=>detailedHome(),refresh:()=>renderHome(),
-        openPlayer:key=>openScout(key),addShortlist:async p=>{const n=await slAdd([p]);slToggleMsg(n,1);navCounts();},notify:toast
+        openPlayer:key=>openScout(key),statFormat:statShow,roles:roleById,
+        importId:curImp()?S.season.label+'|'+curImp():null,
+        leagueContext:p=>{const k=steps(p);return 'Different competition · '+(k==null?'level unclassified':k===0?'same reputation band':k>0?'higher reputation band':'lower reputation band')+' · scout translation risk';},
+        legacyScores:(p,r)=>({combined:tacticRoleScore(p,roleById[r.id]),role:roleScore(p,roleById[r.id])}),
+        addShortlist:async(p,evidence)=>{
+          if(PV.on||Store.kind==='none')throw Error('Save is not writable');
+          const list=slList('first');let entry=list.find(x=>x.key===p.key),added=false;
+          if(!entry){entry={key:p.key,name:p.name,club:p.club,div:p.div||'',pos:p.pos||'',age:p.age??null,tv:p.tv||'',season:S.season.label,added:new Date().toISOString(),status:'watching',reason:'',at:slSnap(p),seen:slSnap(p)};list.push(entry);added=true;}
+          if(entry.focusEvidence){toast('Already shortlisted with recruitment evidence');return;}
+          entry.focusEvidence=evidence;
+          if(!await persist()){if(added){const i=list.indexOf(entry);if(i>=0)list.splice(i,1);}else delete entry.focusEvidence;throw Error('Shortlist was not saved');}
+          navCounts();toast('Shortlisted with focus evidence');
+        },notify:toast
       });
     }catch(err){console.error('Focused recruitment failed; opening detailed dashboard',err);detailedHome();const root=$('home-root');if(root){const note=document.createElement('p');note.className='hint';note.textContent='Focused recruitment could not load. The detailed dashboard is available.';root.prepend(note);}}
   };
