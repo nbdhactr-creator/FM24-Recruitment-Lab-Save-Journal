@@ -2372,9 +2372,9 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
   </section>
 
   <!-- SQUAD STATS -->
-  <section class="view" id="v-squad" hidden><p class="hint">Historical checkpoint analysis uses the legacy raw role score. For current recruitment priorities and consistent candidate comparisons, open Recruitment.</p>
+  <section class="view" id="v-squad" hidden><div id="sd-root"></div><details style="margin-top:16px"><summary>Historical squad assessment and Data Hub (legacy)</summary><p class="hint">Historical checkpoint analysis uses the legacy raw role score. For current recruitment priorities and consistent candidate comparisons, open Recruitment.</p>
     <div class="upgbar"><div><b>Upgrade finder</b><span>Players in the world export who beat your current starters' role scores, slot by slot.</span></div><button class="btn primary" type="button" id="upg-open">Find upgrades</button></div>
-    <div id="sq-root"></div></section>
+    <div id="sq-root"></div></details></section>
 
   <!-- JOURNAL -->
   <section class="view" id="v-journal" hidden><div id="jr-root"></div></section>
@@ -2645,6 +2645,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
 <script id="tpl-data" type="application/json">{"gk":{"label":"goalkeepers","strata":["GK"],"stats":[["xGP/90","Shot stopping"],["Save %","Shot stopping"],["Catch rate","Shot stopping"],["Con/90","Shot stopping"],["Pas %","Distribution"],["Ps A/90","Distribution"],["Pr passes/90","Distribution"],["Int/90","Sweeping"],["Poss Won/90","Sweeping"]]},"cb":{"label":"centre-backs","strata":["DC"],"stats":[["Pr passes/90","Possession"],["Ps A/90","Possession"],["Pas %","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["K Tck/90","Defending"],["Int/90","Defending"],["Box def/90","Defending"],["Poss Won/90","Defending"],["Errors/90","Defending"],["Hdrs W/90","Aerial"],["Hdr %","Aerial"],["Sprints/90","Physical"]]},"fb":{"label":"full-backs and wing-backs","strata":["DLR","WB"],"stats":[["xA/90","Attacking"],["OP-KP/90","Attacking"],["OP-Crs C/90","Attacking"],["OP-Cr %","Attacking"],["Drb/90","Attacking"],["Pr passes/90","Possession"],["Ps A/90","Possession"],["Pas %","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["Int/90","Defending"],["Poss Won/90","Defending"],["Hdr %","Defending"],["Sprints/90","Physical"]]},"mid":{"label":"midfielders","strata":["DM","MC"],"stats":[["npxG/90","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["Ps A/90","Possession"],["Pas %","Possession"],["Pr passes/90","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Tck W/90","Defending"],["Tck R","Defending"],["Int/90","Defending"],["Poss Won/90","Defending"],["Press success","Defending"],["Hdr %","Defending"],["Dist/90 km","Physical"]]},"att":{"label":"wide players and number 10s","strata":["MLR","AMC","AMLR"],"stats":[["Non-pen G/90","Attacking"],["npxG/90","Attacking"],["npxG/Shot","Attacking"],["ShT/90","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["OP-Crs C/90","Attacking"],["Drb/90","Possession"],["Pr passes/90","Possession"],["Pas %","Possession"],["Loss rate","Possession"],["Pres C/90","Defending"],["Poss Won/90","Defending"],["Tck W/90","Defending"],["Sprints/90","Physical"]]},"st":{"label":"strikers","strata":["ST"],"stats":[["Non-pen G/90","Attacking"],["npxG/90","Attacking"],["npxG/Shot","Attacking"],["npG-npxG/90","Attacking"],["Shot/90","Attacking"],["Conv %","Attacking"],["xA/90","Attacking"],["OP-KP/90","Attacking"],["Ps A/90","Possession"],["Drb/90","Possession"],["Loss rate","Possession"],["Hdrs W/90","Aerial"],["Hdr %","Aerial"],["Pres C/90","Defending"],["Sprints/90","Physical"]]}}</script>
 <script id="strata-data" type="application/json">{"GK":{"label":"Goalkeeper","slots":["GK"],"tpl":"gk"},"DC":{"label":"Centre-back","slots":["D-C"],"tpl":"cb"},"DLR":{"label":"Full-back (D L/R)","slots":["D-L","D-R"],"tpl":"fb"},"WB":{"label":"Wing-back (WB L/R)","slots":["WB-L","WB-R"],"tpl":"fb"},"DM":{"label":"Defensive midfield","slots":["DM"],"tpl":"mid"},"MC":{"label":"Central midfield","slots":["M-C"],"tpl":"mid"},"MLR":{"label":"Wide midfield (M L/R)","slots":["M-L","M-R"],"tpl":"att"},"AMC":{"label":"Attacking midfield (AM C)","slots":["AM-C"],"tpl":"att"},"AMLR":{"label":"Wide attack (AM L/R)","slots":["AM-L","AM-R"],"tpl":"att"},"ST":{"label":"Striker","slots":["ST-C"],"tpl":"st"}}</script>
 <script src="moneyball-focus.js"></script>
+<script src="squad-decisions.js"></script>
 <script>
 (function(){
 "use strict";
@@ -8182,6 +8183,7 @@ if(globalThis.RLMoneyball){
         familyOf:roleFamilyOf,inStrata,hungarian,poolMinutes:POOL_MIN,reliableMinutes:confMid(),
         slots:(FORMATIONS[tac.formation]||[]).map(code=>({code,label:SLOT_LABEL[code],role:roleById[tac.roles[code]],need:SLOT[code].need})),
         isMine,pins:xiPins(tac),statLabel:sLabel,legacy:()=>detailedHome(),refresh:()=>renderHome(),
+        plannedSquad:globalThis.RLSquadDecisions?RLSquadDecisions.projection(RLSquadDecisions.scope(S.save,S.season.label),S.season.players.filter(isMine),S.season.players):null,
         openPlayer:key=>openScout(key),statFormat:statShow,roles:roleById,
         importId:curImp()?S.season.label+'|'+curImp():null,
         leagueContext:p=>{const k=steps(p);return 'Different competition · '+(k==null?'level unclassified':k===0?'same reputation band':k>0?'higher reputation band':'lower reputation band')+' · scout translation risk';},
@@ -8197,6 +8199,35 @@ if(globalThis.RLMoneyball){
         },notify:toast
       });
     }catch(err){console.error('Focused recruitment failed; opening detailed dashboard',err);detailedHome();const root=$('home-root');if(root){const note=document.createElement('p');note.className='hint';note.textContent='Focused recruitment could not load. The detailed dashboard is available.';root.prepend(note);}}
+  };
+}
+
+
+/* Squad decisions: current import plus explicit manager records, saved with the existing save. */
+if(globalThis.RLSquadDecisions&&globalThis.RLMoneyball){
+  const historicalSquad=renderSquadStats, sdStates=new Map();
+  renderSquadStats=function(){
+    const root=$('sd-root');
+    if(!root||!S.save||!S.season||!S.save.myClub){if(root)root.innerHTML='<p class="hint">Set your club and import a season to assess the current squad.</p>';return historicalSquad();}
+    try{
+      const save=S.save,season=S.season,label=season.label,tac=curTac(),min=Math.max(POOL_MIN,confMid()),own=season.players.filter(isMine);
+      const slots=(FORMATIONS[tac.formation]||[]).map(code=>({code,label:SLOT_LABEL[code],role:roleById[tac.roles[code]],need:SLOT[code].need})).filter(s=>s.role&&Array.isArray(s.need)).map(s=>({...s,role:RLMoneyball.roleProfile(s.role,'standard',roleFamilyOf)}));
+      const model=RLMoneyball.model({players:season.players,meta:SMETA,familyOf:roleFamilyOf,inStrata,minMinutes:POOL_MIN});
+      const peers=season.players.filter(p=>!isMine(p)&&p.div===save.myLeague);
+      const project=players=>RLMoneyball.assess({slots,squad:players,leaguePeers:peers,model,hungarian,minMinutes:min,pins:xiPins(tac)});
+      const key=RLSquadDecisions.scopeKey(save.myClub,save.myLeague,label),stateKey=JSON.stringify([save.id,key]);
+      if(!sdStates.has(stateKey))sdStates.set(stateKey,{filter:'All',busy:false});
+      RLSquadDecisions.render({root,save,season:label,own,world:season.players,rows:project(own),model,minMinutes:min,esc,project,
+        importId:curImp()?label+'|'+curImp():null,state:sdStates.get(stateKey),readOnly:PV.on||Store.kind==='none',
+        notify:toast,refresh:()=>{if(S.save===save&&S.season===season&&S.tab==='squad')renderSquadStats();},
+        write:async next=>{
+          if(S.save!==save||S.season!==season||PV.on||Store.kind==='none'||RLSquadDecisions.scopeKey(save.myClub,save.myLeague,label)!==key)throw Error('Save or club changed; reopen Squad.');
+          const prior=save.squadDecisions;
+          save.squadDecisions={...(prior||{}),[key]:next};
+          if(!await persist()){save.squadDecisions=prior;throw Error('Squad decision was not saved');}
+        }});
+    }catch(err){console.error('Squad decisions failed',err);root.innerHTML='<p class="hint">Squad Decision Centre could not load. Historical tools remain below.</p>';}
+    return historicalSquad();
   };
 }
 
