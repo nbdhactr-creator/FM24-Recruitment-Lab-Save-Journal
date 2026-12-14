@@ -2584,7 +2584,7 @@ dialog.rptdlg[open]{display:flex;flex-direction:column}
   <div class="db">
     <div class="field"><label for="g-sel">Group</label><select id="g-sel"></select></div>
     <div class="field"><label for="g-name">Name</label><input id="g-name" type="text" placeholder="e.g. Premier League survivors"></div>
-    <div class="field search"><label for="g-search">Add a club</label><input id="g-search" type="search" placeholder="Type a club name" autocomplete="off"><div class="sugg" id="g-sugg" hidden></div></div>
+    <div class="field search"><label for="g-club-search">Add a club</label><input id="g-club-search" type="search" placeholder="Type a club name" autocomplete="off"><div class="sugg" id="g-sugg" hidden></div></div>
     <div class="chips" id="g-clubs"></div>
     <p class="hint">Groups are saved with this save. Pick the clubs that represent your target: the sides that survived, the European places, last season's top four.</p>
   </div>
@@ -5313,10 +5313,10 @@ function drawGClubs(){ const divOf = {}; S.season.players.forEach(p => { divOf[p
   $('g-clubs').innerHTML = gEdit.clubs.length ? gEdit.clubs.map((c,i) => `<span class="cchip" style="--pc:var(--ink2)">${esc(c)} <small>${esc(divOf[c]||'')}</small><button type="button" data-i="${i}" aria-label="Remove ${esc(c)}">×</button></span>`).join('') : '<span class="hint">No clubs yet.</span>'; }
 $('g-sel').onchange = () => fillGroups($('g-sel').value);
 $('g-clubs').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; gEdit.clubs.splice(+b.dataset.i, 1); drawGClubs(); };
-$('g-search').addEventListener('input', () => { const q = norm($('g-search').value), box = $('g-sugg'); if (q.length < 2){ box.hidden = true; return; }
+$('g-club-search').addEventListener('input', () => { const q = norm($('g-club-search').value), box = $('g-sugg'); if (q.length < 2){ box.hidden = true; return; }
   const cl = {}; S.season.players.forEach(p => { if (norm(p.club).includes(q)) cl[p.club] = p.div; });
   const list = Object.keys(cl).slice(0, 10); box.innerHTML = list.length ? list.map(c => `<button type="button" data-c="${esc(c)}">${esc(c)}<small>${esc(cl[c])}</small></button>`).join('') : '<button type="button" disabled>No clubs found</button>'; box.hidden = false;
-  box.onclick = e => { const b = e.target.closest('button[data-c]'); if (!b) return; if (!gEdit.clubs.includes(b.dataset.c)) gEdit.clubs.push(b.dataset.c); drawGClubs(); $('g-search').value = ''; box.hidden = true; }; });
+  box.onclick = e => { const b = e.target.closest('button[data-c]'); if (!b) return; if (!gEdit.clubs.includes(b.dataset.c)) gEdit.clubs.push(b.dataset.c); drawGClubs(); $('g-club-search').value = ''; box.hidden = true; }; });
 $('grpedit').onclick = () => { fillGroups($('grpsel').value === '' ? ((S.save.groups||[]).length ? 0 : 'new') : $('grpsel').value); openDialog('dlg-groups'); };
 $('g-ok').onclick = async () => { gEdit.name = $('g-name').value.trim() || 'Group'; if (!gEdit.clubs.length){ toast('Add at least one club'); return; }
   S.save.groups = S.save.groups || []; const v = $('g-sel').value; let idx; if (v === 'new'){ S.save.groups.push(gEdit); idx = S.save.groups.length - 1; } else { S.save.groups[+v] = gEdit; idx = +v; }
@@ -5864,13 +5864,12 @@ function sqSlotGroup(slot){
   return 'Other';
 }
 function sqRoleAssessment(players, tac){
-  const slots = FORMATIONS[tac.formation] || [], candidates = players.filter(p => p.mins >= 270);
+  const slots = FORMATIONS[tac.formation] || [], candidates = players.filter(p => (p.mins || 0) >= 270);
   const scores = slots.map(slot => {
     const role = roleById[tac.roles && tac.roles[slot]];
     return candidates.map(p => {
       const eligible = SLOT[slot].need.some(x => p.slots && p.slots.has(x));
-      const sc = eligible && role ? sqScore(p, role, SQ.scope) : null;
-      return sc;
+      return eligible && role ? sqScore(p, role, SQ.scope) : null;
     });
   });
   const BIG = 1000000, n = Math.max(candidates.length, slots.length);
@@ -5879,8 +5878,12 @@ function sqRoleAssessment(players, tac){
   return slots.map((slot,i) => {
     const j = assigned[i], p = j >= 0 && j < candidates.length && cost[i][j] < BIG ? candidates[j] : null;
     const role = roleById[tac.roles && tac.roles[slot]];
-    const ranked = candidates.map((q,k)=>({p:q,sc:scores[i][k]})).filter(x=>x.sc!=null).sort((a,b)=>b.sc-a.sc);
-    return {slot, group:sqSlotGroup(slot), role, player:p, score:p?scores[i][j]:null, depth:ranked.slice(0,3)};
+    // The best-XI assignment remains unique. Depth is positional, not role-gated,
+    // and includes low-minute or unscored squad members.
+    const depth = players.filter(q => SLOT[slot].need.some(x => q.slots && q.slots.has(x)))
+      .map(q => ({p:q,sc:role ? sqScore(q, role, SQ.scope) : null}))
+      .sort((a,b) => (b.sc ?? -1) - (a.sc ?? -1) || (b.p.mins || 0) - (a.p.mins || 0));
+    return {slot, group:sqSlotGroup(slot), role, player:p, score:p?scores[i][j]:null, depth};
   });
 }
 function sqRating(items){
@@ -5935,6 +5938,16 @@ async function renderSquadStats(){
   const ckOptions=cks.map(x=>`<option value="${esc(x.id)}"${ck&&x.id===ck.id?' selected':''}>${esc(x.label||x.date||x.id)}</option>`).join('');
   const groupCards=groupData.map(g=>`<div class="kpi"><div class="k"><span>${esc(g.name)}</span><span>${g.covered}/${g.total} roles scored</span></div><div class="v">${g.rating==null?'—':(g.rating/10).toFixed(1)+'/10'}</div><div class="s">${g.covered===g.total?'All tactical slots measured':g.covered?'Partial role coverage':'No measurable role scores'}</div></div>`).join('');
   const roleRows=assessment.map(x=>`<tr><td><b>${esc(SLOT_LABEL[x.slot]||x.slot)}</b><div class="pclub">${esc(x.role?roleTitle(x.role):'No role assigned')}</div></td><td><span class="pname">${esc(x.player?x.player.name:'No measured starter')}</span>${x.player?`<div class="pclub">${esc(x.player.pos||'')} · ${Math.round(x.player.mins||0).toLocaleString()} mins</div>`:''}</td><td class="num">${x.score==null?'—':x.score}</td><td>${x.depth.filter(d=>!x.player||d.p.key!==x.player.key).slice(0,2).map(d=>`<div>${esc(d.p.name)} <span class="pclub">${d.sc}</span></div>`).join('')||'<span class="pclub">No scored cover</span>'}</td><td class="num">${x.depth.length}</td></tr>`).join('');
+  const assignedTo=new Map();
+  assessment.forEach(x=>{if(x.player)assignedTo.set(x.player.key,x.slot);});
+  const depthCards=assessment.map(x=>{
+    const rows=x.depth.map(d=>{
+      const assigned=assignedTo.get(d.p.key);
+      const status=assigned===x.slot?'Tactical XI':assigned?'Also assigned: '+(SLOT_LABEL[assigned]||assigned):'Available cover';
+      return `<tr><td><button type="button" class="linkbtn" data-pkey="${esc(d.p.key)}">${esc(d.p.name)}</button><div class="pclub">${esc(d.p.pos||'Position not recorded')} · ${Math.round(d.p.mins||0).toLocaleString()} mins</div></td><td class="num">${d.sc==null?'—':Math.round(d.sc)}</td><td><span class="pclub">${esc(status)}</span></td></tr>`;
+    }).join('');
+    return `<details style="border:1px solid var(--line);border-radius:8px;margin:7px 0"><summary style="cursor:pointer;padding:11px 13px;display:flex;justify-content:space-between;gap:12px;list-style-position:inside"><span><b>${esc(SLOT_LABEL[x.slot]||x.slot)}</b> · ${esc(x.role?roleTitle(x.role):'Position only')}</span><span class="pclub">${x.depth.length} eligible</span></summary><div class="tablewrap"><table class="sqtable"><thead><tr><th>Player</th><th class="num">Role score</th><th>Status</th></tr></thead><tbody>${rows||'<tr><td colspan="3" class="pclub">No players listed at this position.</td></tr>'}</tbody></table></div></details>`;
+  }).join('');
   root.innerHTML=`<div class="panel">
     <div class="phead"><div><h2>Squad Assessment</h2><p>${esc(s.name||'Selected save')}${s.myClub?' · '+esc(s.myClub):''}</p></div><div class="row"><button class="btn primary" type="button" data-sq="add">Add checkpoint</button></div></div>
     ${modeTabs}\n     <div class="sq-ctl">
@@ -5951,15 +5964,16 @@ async function renderSquadStats(){
       </div>
       <div class="grid g2" style="margin-top:12px">${groupCards}</div>
     </div>
-    <div class="grp"><h3>Tactical coverage</h3><p class="hint">Players are assigned uniquely to the selected tactic’s slots. Scores are role percentiles against the chosen comparison pool. A slot without enough measured role data is left ungraded.</p>
-      <div class="tablewrap"><table class="sqtable"><thead><tr><th>Slot / role</th><th>Assigned player</th><th class="num">Role score</th><th>Next options</th><th class="num">Scored depth</th></tr></thead><tbody>${roleRows}</tbody></table></div>
+    <div class="grp"><h3>Tactical coverage</h3><p class="hint">The best XI assigns each player to at most one tactical slot. The position-depth lists below are separate: they show every player eligible for each position, without forcing him into a role or hiding low-minute players.</p>
+      <div class="tablewrap"><table class="sqtable"><thead><tr><th>Slot / role</th><th>Assigned player</th><th class="num">Role score</th><th>Next options</th><th class="num">Eligible</th></tr></thead><tbody>${roleRows}</tbody></table></div>
     </div>
+    <div class="grp"><h3>Position depth · all eligible players</h3><p class="hint">This is separate from the best XI. Every player listed as capable of the slot’s position is shown, even with fewer than 270 minutes or no measurable role score. The role score is a percentile-based guide when enough data exists; it does not decide whether someone is a usable backup. “Also assigned” means the unique best XI uses him in another slot.</p><div class="sq-depth-list">${depthCards}</div></div>
     <div class="grp"><h3>Age profile</h3><div class="grid g2">${Object.entries(ageCounts).map(([k,v])=>`<div class="kpi"><div class="k"><span>${k}</span><span>${players.length?Math.round(v/players.length*100):0}%</span></div><div class="v">${v}</div></div>`).join('')}</div></div>
     <div class="grp"><h3>Contract and wage indicators</h3><div class="grid g2">
       <div class="kpi"><div class="k"><span>Contracts expiring within 12 months</span></div><div class="v">${expiring}</div><div class="s">Only players with a readable contract end date are counted.</div></div>
       <div class="kpi"><div class="k"><span>Recorded weekly wages</span></div><div class="v">${wagePlayers.length?esc(wageTotal.toLocaleString()):'—'}</div><div class="s">${wagePlayers.length} of ${players.length} players have wage data. This is not a sustainability verdict without a budget or wage cap.</div></div>
     </div></div>
-    <p class="hint" style="padding:0 18px 16px">Method: role-fit index is the mean of measurable best-XI role percentiles, divided by ten. It is a tactical screening measure, not a prediction of league results. Squad depth counts players with a measurable score, not everyone listed at a position. Comparison percentiles use the selected world-import pool.</p>
+    <p class="hint" style="padding:0 18px 16px">Method: role-fit index is the mean of measurable best-XI role percentiles, divided by ten. It is a tactical screening measure, not a prediction of league results. Position depth is based on listed positional eligibility; role scores are shown separately and may be unavailable. Comparison percentiles use the selected world-import pool.</p>
   </div>`;
 }
 function isAcad(s, p){ const o = s.sq.acad[p.key]; if (o === true || o === false) return o; return /club/i.test(p.hg || ''); }
